@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Kind Ride Can Change Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber: #F59E0B;
+    --amber-light: #FDE68A;
+    --amber-dark: #B45309;
+    --sky: #0EA5E9;
+    --sky-dark: #0369A1;
+    --cream: #FFFBF0;
+    --charcoal: #1C1917;
+    --warm-gray: #78716C;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #f0ebe0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    padding: 24px;
+  }
+
+  .card {
+    width: 480px;
+    background: var(--cream);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow:
+      0 4px 0 var(--amber-dark),
+      0 8px 0 rgba(180,83,9,0.3),
+      0 20px 60px rgba(0,0,0,0.18);
+    position: relative;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(32px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Top stripe */
+  .stripe {
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--amber) 0px, var(--amber) 20px,
+      var(--sky) 20px, var(--sky) 40px
+    );
+  }
+
+  /* Image area */
+  .img-wrap {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 6s ease;
+  }
+
+  .card:hover .img-wrap img { transform: scale(1.04); }
+
+  .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      rgba(28,25,23,0.72) 100%
+    );
+  }
+
+  /* Headline pill on image */
+  .headline-pill {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    animation: fadeUp 0.7s 0.2s both;
+  }
+
+  .headline-pill em {
+    font-style: normal;
+    color: var(--amber-light);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Body */
+  .body {
+    padding: 20px 22px 0;
+  }
+
+  /* Route badge */
+  .route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    animation: fadeUp 0.7s 0.3s both;
+  }
+
+  .route-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+  }
+
+  .route-line {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--sky) 0, var(--sky) 6px,
+      transparent 6px, transparent 12px
+    );
+  }
+
+  .route-end {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .route-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-top: 2px;
+    margin-bottom: 14px;
+    animation: fadeUp 0.7s 0.35s both;
+  }
+
+  /* Content text */
+  .content {
+    font-size: 0.925rem;
+    line-height: 1.7;
+    color: #44403C;
+    animation: fadeUp 0.7s 0.4s both;
+  }
+
+  .emoji { font-size: 1.05em; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D6D3D1, transparent);
+    margin: 16px 0;
+  }
+
+  /* Hashtags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    animation: fadeUp 0.7s 0.5s both;
+    padding-bottom: 0;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: default;
+  }
+
+  .tag:nth-child(1) { background: #FEF3C7; color: #92400E; }
+  .tag:nth-child(2) { background: #E0F2FE; color: #075985; }
+  .tag:nth-child(3) { background: #F0FDF4; color: #166534; }
+
+  .tag:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  /* CTA */
+  .cta-wrap {
+    padding: 16px 22px 22px;
+    animation: fadeUp 0.7s 0.55s both;
+  }
+
+  .cta-text {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    text-align: center;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 24px;
+    background: var(--charcoal);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 3px 0 #000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--amber) 0%, var(--sky) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+  .cta-btn:hover::before { opacity: 1; }
+  .cta-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #000; }
+
+  .cta-btn span { position: relative; z-index: 1; }
+
+  .share-icon {
+    position: relative;
+    z-index: 1;
+    width: 18px; height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Copied toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--charcoal);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Tags row inside body */
+  .body-tags { padding: 0 22px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="stripe"></div>
+
+  <div class="img-wrap">
+    <img src="https://ai-gen-images.compile7.com/agent-infra-generated-images/69aadebf161bfff6dd3f584c.png" alt="Traveller with walking cart on the road">
+    <div class="img-overlay"></div>
+    <div class="headline-pill">A Kind Ride Can <em>Change Everything!</em></div>
+  </div>
+
+  <div class="body">
+    <div class="route">
+      <div class="route-dot"></div>
+      <div class="route-line"></div>
+      <div class="route-end"></div>
+    </div>
+    <div class="route-labels">
+      <span>Edmundston, NB</span>
+      <span>Campbellton → Maria, QC</span>
+    </div>
+
+    <p class="content">
+      Hi everyone! <span class="emoji">👋</span> I'm currently in Edmundston with my walking cart, looking for a ride to Campbellton and then on to Maria, QC. <span class="emoji">🚶‍♂️</span> Every little bit helps, so even a short ride would mean the world to me! If you're heading that way, could you lend a hand? <span class="emoji">😊</span>
+    </p>
+
+    <div class="divider"></div>
+  </div>
+
+  <div class="body-tags">
+    <div class="tags">
+      <span class="tag">#KindnessMatters</span>
+      <span class="tag">#RideShare</span>
+      <span class="tag">#HelpNeeded</span>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <p class="cta-text">Please share this post to help spread the word!</p>
+    <button class="cta-btn" onclick="handleShare()">
+      <svg class="share-icon" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+      <span>Share This Post</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Copied to clipboard!</div>
+
+<script>
+  function handleShare() {
+    const text = `A Kind Ride Can Change Everything!\n\nHi everyone! I'm currently in Edmundston with my walking cart, looking for a ride to Campbellton and then on to Maria, QC. 🚶‍♂️ Every little bit helps, so even a short ride would mean the world to me! If you're heading that way, could you lend a hand? 😊\n\n#KindnessMatters #RideShare #HelpNeeded`;
+    if (navigator.share) {
+      navigator.share({ title: 'A Kind Ride Can Change Everything!', text });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(showToast);
+    } else {
+      showToast();
+    }
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
